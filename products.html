@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Prince Departmental Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Poppins', Arial, sans-serif; background: #fffaf0; color: #23312d; line-height: 1.6; }
+        nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 5%; background: #0b3d33; }
+        nav b { color: #ffc43d; }
+        nav a { color: #fff; text-decoration: none; margin-right: 16px; }
+        nav a:hover { color: #ffc43d; }
+        header { text-align: center; color: #fff; padding: clamp(36px, 7vw, 70px) 16px; background: linear-gradient(135deg, #0b3d33, #14806a); }
+        header h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; }
+        .chips { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; overflow-x: auto; padding: 10px 5%; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .chips a { flex: none; padding: 6px 14px; border: 1px solid #0b3d33; border-radius: 20px; color: #0b3d33; text-decoration: none; font-size: 0.85rem; }
+        .chips a:hover { background: #ffc43d; }
+        main { max-width: 1100px; margin: 0 auto; padding: 10px 18px 50px; }
+        .category-title { margin: 36px 0 16px; font-size: clamp(1.25rem, 4vw, 1.6rem); color: #0b3d33; border-left: 6px solid #ffc43d; padding-left: 12px; scroll-margin-top: 70px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        @media (max-width: 992px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 700px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+        @media (max-width: 340px) { .product-grid { grid-template-columns: 1fr; } }
+        .product-card { display: flex; flex-direction: column; background: #fff; border-radius: 16px; padding: 10px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: #eef2f0; }
+        .product-card h4 { margin: 10px 0 2px; font-size: 0.98rem; line-height: 1.3; }
+        .desc { margin: 0; color: #66736f; font-size: 0.82rem; }
+        .price { margin: auto 0 8px; padding-top: 8px; font-weight: 800; color: #e8590c; font-size: 1.1rem; }
+        .product-card .btn { display: block; padding: 9px 6px; border-radius: 24px; background: #25d366; color: #000; font-weight: 600; font-size: 0.8rem; text-decoration: none; }
+        .product-card .btn:hover { background: #1ebe5a; }
+        footer { background: #0b3d33; color: #fff; text-align: center; padding: 28px 16px; }
+
+        /* full width */
+        main { max-width: none; width: 100%; padding: 10px 4% 50px; }
+        .chips { flex-wrap: wrap; justify-content: center; overflow: visible; padding: 12px 3%; }
+        .category-title { scroll-margin-top: 130px; }
+        .product-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+        @media (max-width: 992px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 700px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+            .category-title { scroll-margin-top: 70px; }
+        }
+        @media (max-width: 340px) { .product-grid { grid-template-columns: 1fr; } }
+
+        /* animations */
+        @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+        @keyframes flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        header { background: linear-gradient(120deg, #0b3d33, #14806a, #0b3d33, #1c9a80); background-size: 300% 300%; animation: flow 8s ease infinite; }
+        header h1, header p { animation: rise 0.9s ease both; }
+        header p { animation-delay: 0.25s; }
+        .product-card { transition: translate 0.25s, box-shadow 0.25s; }
+        .product-card:hover { transform: none; translate: 0 -8px; box-shadow: 0 14px 30px rgba(0,0,0,0.16); }
+        .product-card img { transition: scale 0.3s; }
+        .product-card:hover img { scale: 1.05; }
+        .chips a, .product-card .btn { transition: scale 0.2s, background-color 0.2s; }
+        .chips a:hover, .product-card .btn:hover { scale: 1.06; }
+        @supports (animation-timeline: view()) {
+            .product-card, .category-title { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html"><b>Prince Departmental Store</b></a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    <header>
+        <h1>Our Products</h1>
+        <p>Free home delivery in Aggar Nagar A Block</p>
+    </header>
+    <div class="chips">
+        <a href="#c1">Grocery &amp; Staples</a>
+        <a href="#c2">Dairy &amp; Beverages</a>
+        <a href="#c3">Snacks &amp; Packaged Food</a>
+        <a href="#c4">Personal Care</a>
+        <a href="#c5">Home Care &amp; Cleaning</a>
+        <a href="#c6">Pooja Needs</a>
+        <a href="#c7">Baby &amp; Kids</a>
+        <a href="#c8">Books &amp; Stationery</a>
+        <a href="#c9">Seasonal &amp; Gifting</a>
+        <a href="#c10">Lifestyle</a>
+    </div>
+    <main>
+  <h3 class="category-title" id="c1">Grocery &amp; Staples</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1714842981153-ffeaf74e7a1a?w=600&h=600&fit=crop&auto=format&q=80" alt="Atta &amp; Flours" loading="lazy">
+      <h4>Atta &amp; Flours</h4>
+      <p class="desc">Whole wheat atta, 5 kg</p>
+      <p class="price">from ₹240</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Atta%20%26%20Flours%20%28Whole%20wheat%20atta%2C%205%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1786994060314-eccbdd13066d?w=600&h=600&fit=crop&auto=format&q=80" alt="Dals &amp; Pulses" loading="lazy">
+      <h4>Dals &amp; Pulses</h4>
+      <p class="desc">Toor / moong dal, 1 kg</p>
+      <p class="price">from ₹140</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Dals%20%26%20Pulses%20%28Toor%20/%20moong%20dal%2C%201%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=600&h=600&fit=crop&auto=format&q=80" alt="Rice &amp; Rice Products" loading="lazy">
+      <h4>Rice &amp; Rice Products</h4>
+      <p class="desc">Basmati rice, 1 kg</p>
+      <p class="price">from ₹90</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Rice%20%26%20Rice%20Products%20%28Basmati%20rice%2C%201%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1768689033119-c3ac1e437d20?w=600&h=600&fit=crop&auto=format&q=80" alt="Cooking Oil" loading="lazy">
+      <h4>Cooking Oil</h4>
+      <p class="desc">Sunflower / mustard oil, 1 L</p>
+      <p class="price">from ₹170</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Cooking%20Oil%20%28Sunflower%20/%20mustard%20oil%2C%201%20L%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?w=600&h=600&fit=crop&auto=format&q=80" alt="Ghee &amp; Vanaspati" loading="lazy">
+      <h4>Ghee &amp; Vanaspati</h4>
+      <p class="desc">Desi ghee, 500 ml</p>
+      <p class="price">from ₹345</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Ghee%20%26%20Vanaspati%20%28Desi%20ghee%2C%20500%20ml%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=600&fit=crop&auto=format&q=80" alt="Masalas &amp; Spices" loading="lazy">
+      <h4>Masalas &amp; Spices</h4>
+      <p class="desc">Masala pack, 100 g</p>
+      <p class="price">from ₹40</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Masalas%20%26%20Spices%20%28Masala%20pack%2C%20100%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1634612831148-03a8550e1d52?w=600&h=600&fit=crop&auto=format&q=80" alt="Salt, Sugar &amp; Jaggery" loading="lazy">
+      <h4>Salt, Sugar &amp; Jaggery</h4>
+      <p class="desc">Iodised salt, 1 kg</p>
+      <p class="price">from ₹30</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Salt%2C%20Sugar%20%26%20Jaggery%20%28Iodised%20salt%2C%201%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1543158181-1274e5362710?w=600&h=600&fit=crop&auto=format&q=80" alt="Dry Fruits" loading="lazy">
+      <h4>Dry Fruits</h4>
+      <p class="desc">Almonds, 250 g</p>
+      <p class="price">from ₹250</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Dry%20Fruits%20%28Almonds%2C%20250%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c2">Dairy &amp; Beverages</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&h=600&fit=crop&auto=format&q=80" alt="Milk" loading="lazy">
+      <h4>Milk</h4>
+      <p class="desc">Toned milk, 500 ml</p>
+      <p class="price">from ₹30</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Milk%20%28Toned%20milk%2C%20500%20ml%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1728910107657-a1806c4e22bf?w=600&h=600&fit=crop&auto=format&q=80" alt="Curd (Dahi)" loading="lazy">
+      <h4>Curd (Dahi)</h4>
+      <p class="desc">Fresh curd, 400 g</p>
+      <p class="price">from ₹35</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Curd%20%28Dahi%29%20%28Fresh%20curd%2C%20400%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1793093399980-78c115de8377?w=600&h=600&fit=crop&auto=format&q=80" alt="Paneer &amp; Cheese" loading="lazy">
+      <h4>Paneer &amp; Cheese</h4>
+      <p class="desc">Fresh paneer, 200 g</p>
+      <p class="price">from ₹90</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Paneer%20%26%20Cheese%20%28Fresh%20paneer%2C%20200%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1719148162837-63d2f256231f?w=600&h=600&fit=crop&auto=format&q=80" alt="Butter" loading="lazy">
+      <h4>Butter</h4>
+      <p class="desc">Butter, 100 g</p>
+      <p class="price">₹66</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Butter%20%28Butter%2C%20100%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1766185387603-f03cb6d658fa?w=600&h=600&fit=crop&auto=format&q=80" alt="Tea" loading="lazy">
+      <h4>Tea</h4>
+      <p class="desc">Tea leaves, 250 g</p>
+      <p class="price">from ₹130</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Tea%20%28Tea%20leaves%2C%20250%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1550608751-d38ee4dd799a?w=600&h=600&fit=crop&auto=format&q=80" alt="Coffee" loading="lazy">
+      <h4>Coffee</h4>
+      <p class="desc">Instant coffee, 50 g</p>
+      <p class="price">from ₹160</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Coffee%20%28Instant%20coffee%2C%2050%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=600&h=600&fit=crop&auto=format&q=80" alt="Soft Drinks" loading="lazy">
+      <h4>Soft Drinks</h4>
+      <p class="desc">Soft drink, 750 ml</p>
+      <p class="price">from ₹40</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Soft%20Drinks%20%28Soft%20drink%2C%20750%20ml%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=600&h=600&fit=crop&auto=format&q=80" alt="Juices" loading="lazy">
+      <h4>Juices</h4>
+      <p class="desc">Fruit juice, 1 L</p>
+      <p class="price">from ₹110</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Juices%20%28Fruit%20juice%2C%201%20L%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c3">Snacks &amp; Packaged Food</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1760997707695-f0b5527e5de9?w=600&h=600&fit=crop&auto=format&q=80" alt="Chips" loading="lazy">
+      <h4>Chips</h4>
+      <p class="desc">Potato chips, small pack</p>
+      <p class="price">from ₹10</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Chips%20%28Potato%20chips%2C%20small%20pack%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1791989396500-127d525aa9f7?w=600&h=600&fit=crop&auto=format&q=80" alt="Namkeen &amp; Farsan" loading="lazy">
+      <h4>Namkeen &amp; Farsan</h4>
+      <p class="desc">Bhujia / mixture, 200 g</p>
+      <p class="price">from ₹55</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Namkeen%20%26%20Farsan%20%28Bhujia%20/%20mixture%2C%20200%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&h=600&fit=crop&auto=format&q=80" alt="Biscuits &amp; Cookies" loading="lazy">
+      <h4>Biscuits &amp; Cookies</h4>
+      <p class="desc">Biscuit pack</p>
+      <p class="price">from ₹10</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Biscuits%20%26%20Cookies%20%28Biscuit%20pack%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1772984963856-ae3d2b33caa5?w=600&h=600&fit=crop&auto=format&q=80" alt="Chocolates &amp; Candies" loading="lazy">
+      <h4>Chocolates &amp; Candies</h4>
+      <p class="desc">Chocolate bar</p>
+      <p class="price">from ₹10</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Chocolates%20%26%20Candies%20%28Chocolate%20bar%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1758910536889-43ce7b3199fd?w=600&h=600&fit=crop&auto=format&q=80" alt="Sweets" loading="lazy">
+      <h4>Sweets</h4>
+      <p class="desc">Gulab jamun tin, 500 g</p>
+      <p class="price">from ₹130</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Sweets%20%28Gulab%20jamun%20tin%2C%20500%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1506368197720-c242fdaa44dc?w=600&h=600&fit=crop&auto=format&q=80" alt="Breakfast Cereals" loading="lazy">
+      <h4>Breakfast Cereals</h4>
+      <p class="desc">Cornflakes, 475 g</p>
+      <p class="price">from ₹190</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Breakfast%20Cereals%20%28Cornflakes%2C%20475%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1788519036479-4745805551e2?w=600&h=600&fit=crop&auto=format&q=80" alt="Pasta &amp; Noodles" loading="lazy">
+      <h4>Pasta &amp; Noodles</h4>
+      <p class="desc">Instant noodles, 4-pack</p>
+      <p class="price">from ₹56</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Pasta%20%26%20Noodles%20%28Instant%20noodles%2C%204-pack%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&h=600&fit=crop&auto=format&q=80" alt="Ready-to-Cook" loading="lazy">
+      <h4>Ready-to-Cook</h4>
+      <p class="desc">Ready-to-eat curry, 300 g</p>
+      <p class="price">from ₹90</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Ready-to-Cook%20%28Ready-to-eat%20curry%2C%20300%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1790861286904-a5158b131c62?w=600&h=600&fit=crop&auto=format&q=80" alt="Frozen Food" loading="lazy">
+      <h4>Frozen Food</h4>
+      <p class="desc">Frozen peas / fries, 500 g</p>
+      <p class="price">from ₹110</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Frozen%20Food%20%28Frozen%20peas%20/%20fries%2C%20500%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=600&h=600&fit=crop&auto=format&q=80" alt="Bakery" loading="lazy">
+      <h4>Bakery</h4>
+      <p class="desc">Bread loaf, 400 g</p>
+      <p class="price">from ₹45</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Bakery%20%28Bread%20loaf%2C%20400%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1779805903328-d64e57f3f8b4?w=600&h=600&fit=crop&auto=format&q=80" alt="Healthy Foods" loading="lazy">
+      <h4>Healthy Foods</h4>
+      <p class="desc">Oats, 1 kg</p>
+      <p class="price">from ₹180</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Healthy%20Foods%20%28Oats%2C%201%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c4">Personal Care</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1775210603565-37cc9269326f?w=600&h=600&fit=crop&auto=format&q=80" alt="Bath Soaps" loading="lazy">
+      <h4>Bath Soaps</h4>
+      <p class="desc">Bath soap, pack of 4</p>
+      <p class="price">from ₹120</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Bath%20Soaps%20%28Bath%20soap%2C%20pack%20of%204%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1686121544103-f1bc403bd6da?w=600&h=600&fit=crop&auto=format&q=80" alt="Shampoos" loading="lazy">
+      <h4>Shampoos</h4>
+      <p class="desc">Shampoo, 180 ml</p>
+      <p class="price">from ₹130</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Shampoos%20%28Shampoo%2C%20180%20ml%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1763048819607-ea55217cff34?w=600&h=600&fit=crop&auto=format&q=80" alt="Toothpaste &amp; Oral Care" loading="lazy">
+      <h4>Toothpaste &amp; Oral Care</h4>
+      <p class="desc">Toothpaste, 150 g</p>
+      <p class="price">from ₹90</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Toothpaste%20%26%20Oral%20Care%20%28Toothpaste%2C%20150%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1785581778868-79100f7fe56c?w=600&h=600&fit=crop&auto=format&q=80" alt="Skin &amp; Hair Care" loading="lazy">
+      <h4>Skin &amp; Hair Care</h4>
+      <p class="desc">Moisturiser / hair oil</p>
+      <p class="price">from ₹99</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Skin%20%26%20Hair%20Care%20%28Moisturiser%20/%20hair%20oil%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1727364438136-6edc10ef0a52?w=600&h=600&fit=crop&auto=format&q=80" alt="Personal Care Appliances" loading="lazy">
+      <h4>Personal Care Appliances</h4>
+      <p class="desc">Trimmer / hair dryer</p>
+      <p class="price">from ₹699</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Personal%20Care%20Appliances%20%28Trimmer%20/%20hair%20dryer%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c5">Home Care &amp; Cleaning</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1624372635310-01d078c05dd9?w=600&h=600&fit=crop&auto=format&q=80" alt="Detergents &amp; Fabric Care" loading="lazy">
+      <h4>Detergents &amp; Fabric Care</h4>
+      <p class="desc">Detergent powder, 1 kg</p>
+      <p class="price">from ₹100</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Detergents%20%26%20Fabric%20Care%20%28Detergent%20powder%2C%201%20kg%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1759846866217-e627e4478f82?w=600&h=600&fit=crop&auto=format&q=80" alt="Utensil Cleaners" loading="lazy">
+      <h4>Utensil Cleaners</h4>
+      <p class="desc">Dishwash bar / gel</p>
+      <p class="price">from ₹10</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Utensil%20Cleaners%20%28Dishwash%20bar%20/%20gel%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600&h=600&fit=crop&auto=format&q=80" alt="Floor &amp; Bathroom Cleaners" loading="lazy">
+      <h4>Floor &amp; Bathroom Cleaners</h4>
+      <p class="desc">Toilet / floor cleaner, 500 ml</p>
+      <p class="price">from ₹99</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Floor%20%26%20Bathroom%20Cleaners%20%28Toilet%20/%20floor%20cleaner%2C%20500%20ml%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c6">Pooja Needs</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1784802066180-98da8385542e?w=600&h=600&fit=crop&auto=format&q=80" alt="Agarbatti &amp; Dhoop" loading="lazy">
+      <h4>Agarbatti &amp; Dhoop</h4>
+      <p class="desc">Agarbatti pack</p>
+      <p class="price">from ₹40</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Agarbatti%20%26%20Dhoop%20%28Agarbatti%20pack%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1577083753695-e010191bacb5?w=600&h=600&fit=crop&auto=format&q=80" alt="Diyas" loading="lazy">
+      <h4>Diyas</h4>
+      <p class="desc">Clay diyas, pack of 12</p>
+      <p class="price">from ₹60</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Diyas%20%28Clay%20diyas%2C%20pack%20of%2012%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1667670651830-2d5bcd0e4f8f?w=600&h=600&fit=crop&auto=format&q=80" alt="Camphor &amp; Puja Items" loading="lazy">
+      <h4>Camphor &amp; Puja Items</h4>
+      <p class="desc">Camphor, 50 g</p>
+      <p class="price">from ₹60</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Camphor%20%26%20Puja%20Items%20%28Camphor%2C%2050%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c7">Baby &amp; Kids</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1793727669323-0683eacc627a?w=600&h=600&fit=crop&auto=format&q=80" alt="Baby Food" loading="lazy">
+      <h4>Baby Food</h4>
+      <p class="desc">Baby cereal, 300 g</p>
+      <p class="price">from ₹230</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Baby%20Food%20%28Baby%20cereal%2C%20300%20g%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1584839404042-8bc21d240e91?w=600&h=600&fit=crop&auto=format&q=80" alt="Diapers" loading="lazy">
+      <h4>Diapers</h4>
+      <p class="desc">Diaper pants, small pack</p>
+      <p class="price">from ₹199</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Diapers%20%28Diaper%20pants%2C%20small%20pack%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1716972065448-e08a46809530?w=600&h=600&fit=crop&auto=format&q=80" alt="Baby Care" loading="lazy">
+      <h4>Baby Care</h4>
+      <p class="desc">Baby lotion / wipes</p>
+      <p class="price">from ₹99</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Baby%20Care%20%28Baby%20lotion%20/%20wipes%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=600&h=600&fit=crop&auto=format&q=80" alt="Baby Gear &amp; Toys" loading="lazy">
+      <h4>Baby Gear &amp; Toys</h4>
+      <p class="desc">Soft toys, feeding bottles</p>
+      <p class="price">from ₹149</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Baby%20Gear%20%26%20Toys%20%28Soft%20toys%2C%20feeding%20bottles%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c8">Books &amp; Stationery</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1774878520736-6cacbcce1b7b?w=600&h=600&fit=crop&auto=format&q=80" alt="School Supplies" loading="lazy">
+      <h4>School Supplies</h4>
+      <p class="desc">Pens, pencils, geometry box</p>
+      <p class="price">from ₹10</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20School%20Supplies%20%28Pens%2C%20pencils%2C%20geometry%20box%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1787640619073-3dcb10c316c4?w=600&h=600&fit=crop&auto=format&q=80" alt="Notebooks &amp; Stationery" loading="lazy">
+      <h4>Notebooks &amp; Stationery</h4>
+      <p class="desc">Notebook, 172 pages</p>
+      <p class="price">from ₹45</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Notebooks%20%26%20Stationery%20%28Notebook%2C%20172%20pages%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c9">Seasonal &amp; Gifting</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1635192592106-77a5aacbe1a3?w=600&h=600&fit=crop&auto=format&q=80" alt="Festive Specials" loading="lazy">
+      <h4>Festive Specials</h4>
+      <p class="desc">Diwali / Holi specials</p>
+      <p class="price">from ₹99</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Festive%20Specials%20%28Diwali%20/%20Holi%20specials%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&h=600&fit=crop&auto=format&q=80" alt="Gift Packs" loading="lazy">
+      <h4>Gift Packs</h4>
+      <p class="desc">Dry fruit / chocolate gift box</p>
+      <p class="price">from ₹299</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Gift%20Packs%20%28Dry%20fruit%20/%20chocolate%20gift%20box%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1535911062114-764574491173?w=600&h=600&fit=crop&auto=format&q=80" alt="Seasonal Products" loading="lazy">
+      <h4>Seasonal Products</h4>
+      <p class="desc">Umbrellas, woollens</p>
+      <p class="price">from ₹199</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Seasonal%20Products%20%28Umbrellas%2C%20woollens%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <h3 class="category-title" id="c10">Lifestyle</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&h=600&fit=crop&auto=format&q=80" alt="Clothing &amp; Accessories" loading="lazy">
+      <h4>Clothing &amp; Accessories</h4>
+      <p class="desc">T-shirts, socks, caps</p>
+      <p class="price">from ₹149</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Clothing%20%26%20Accessories%20%28T-shirts%2C%20socks%2C%20caps%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop&auto=format&q=80" alt="Footwear" loading="lazy">
+      <h4>Footwear</h4>
+      <p class="desc">Slippers, sports shoes</p>
+      <p class="price">from ₹199</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Footwear%20%28Slippers%2C%20sports%20shoes%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=600&fit=crop&auto=format&q=80" alt="Bags" loading="lazy">
+      <h4>Bags</h4>
+      <p class="desc">School bags, travel bags</p>
+      <p class="price">from ₹399</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Bags%20%28School%20bags%2C%20travel%20bags%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1758791184255-411236a49346?w=600&h=600&fit=crop&auto=format&q=80" alt="Sports &amp; Fitness" loading="lazy">
+      <h4>Sports &amp; Fitness</h4>
+      <p class="desc">Cricket bat, yoga mat</p>
+      <p class="price">from ₹199</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Sports%20%26%20Fitness%20%28Cricket%20bat%2C%20yoga%20mat%29" target="_blank">Order on WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop&auto=format&q=80" alt="Electronics &amp; Accessories" loading="lazy">
+      <h4>Electronics &amp; Accessories</h4>
+      <p class="desc">Earphones, chargers, cables</p>
+      <p class="price">from ₹149</p>
+      <a class="btn" href="https://wa.me/919915621060?text=Hi%2C%20I%20want%20to%20order%20Electronics%20%26%20Accessories%20%28Earphones%2C%20chargers%2C%20cables%29" target="_blank">Order on WhatsApp</a>
+    </div>
+  </div>
+    </main>
+    <footer>
+        <p><b>Prince Departmental Store</b><br>Aggar Nagar, Ludhiana</p>
+    </footer>
+</body>
+</html>

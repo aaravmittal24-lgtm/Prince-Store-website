@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Prince Departmental Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Poppins', Arial, sans-serif; background: #fffaf0; color: #23312d; line-height: 1.6; }
+        nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 5%; background: #0b3d33; }
+        nav b { color: #ffc43d; }
+        nav a { color: #fff; text-decoration: none; margin-right: 16px; }
+        nav a:hover { color: #ffc43d; }
+        header { text-align: center; color: #fff; padding: clamp(50px, 10vw, 110px) 16px; background: linear-gradient(135deg, #0b3d33, #14806a); }
+        header h1 { margin: 0; font-size: clamp(2rem, 7vw, 4rem); font-weight: 800; line-height: 1.15; }
+        header p { font-size: clamp(1rem, 3vw, 1.3rem); }
+        .btn { display: inline-block; margin: 8px; padding: 12px 28px; border-radius: 30px; background: #ffc43d; color: #0b3d33; font-weight: 600; text-decoration: none; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.06); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+        section { max-width: 1100px; margin: 0 auto; padding: 48px 18px; scroll-margin-top: 70px; }
+        h2 { text-align: center; font-size: clamp(1.5rem, 5vw, 2.2rem); color: #0b3d33; margin-top: 0; }
+        .card { background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border-top: 5px solid #ffc43d; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-6px); }
+        .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+        .card p { margin: 0; }
+        .stats { text-align: center; padding-bottom: 0; }
+        .stats b { display: block; font-size: 2rem; color: #e8590c; }
+        iframe { width: 100%; height: 380px; border: 0; border-radius: 16px; }
+        footer { background: #0b3d33; color: #fff; text-align: center; padding: 30px 16px 90px; }
+        .float { position: fixed; right: 18px; bottom: 18px; z-index: 20; background: #25d366; color: #000; padding: 14px 20px; border-radius: 40px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html"><b>Prince Departmental Store</b></a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Your Neighbourhood Store<br>Since 2000</h1>
+        <p>Aggar Nagar, Ludhiana | Free home delivery in A Block</p>
+        <a class="btn" href="#stock">See Products</a>
+        <a class="btn" href="#locate">Visit Us</a>
+    </header>
+
+    <section class="stats grid">
+        <div class="card"><b>25+</b>years of service</div>
+        <div class="card"><b>Free</b>home delivery in A Block</div>
+        <div class="card"><b>Khata</b>shop now, settle later</div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Prince Departmental Store has served Aggar Nagar, Ludhiana since 2000. It began with one owner and a simple promise: honest prices, good quality and personal service. More than 25 years later, a team of three full-time staff keeps that promise for the families who shop with us every day.</p>
+        <p>We stock a wide range of products, from daily staples like atta, dal and rice to chips, biscuits, personal care and home-cleaning products. Our strong network of trusted wholesalers lets us offer good-quality products every time, at fair prices.</p>
+        <p>We also stock products from new Indian FMCG startups. We work directly with their distributors, so you'll find brands here that most neighbourhood stores don't carry.</p>
+        <p>What really sets us apart is how we look after our customers. We offer free home delivery across Aggar Nagar A Block, on time, as promised. We are also one of the few stores in the area that offer a credit (khata) facility, so you can shop now and settle later.</p>
+    </section>
+
+    <section id="stock">
+        <h2>What We Stock</h2>
+        <div class="grid">
+            <div class="card"><h3>Grocery &amp; Staples</h3><p>Atta and flours, dals and pulses, rice and rice products, cooking oil, ghee and vanaspati, masalas and spices, salt, sugar and jaggery, dry fruits</p></div>
+            <div class="card"><h3>Dairy &amp; Beverages</h3><p>Milk, curd, paneer, butter, cheese, tea, coffee, soft drinks and juices</p></div>
+            <div class="card"><h3>Snacks &amp; Packaged Food</h3><p>Chips, namkeen and farsan, biscuits and cookies, chocolates and candies, sweets, breakfast cereals, pasta and noodles, ready-to-cook, frozen food, bakery, healthy foods</p></div>
+            <div class="card"><h3>Personal Care</h3><p>Bath soaps, shampoos, toothpaste, skin and hair care, personal care appliances</p></div>
+            <div class="card"><h3>Home Care &amp; Cleaning</h3><p>Detergents and fabric care, utensil cleaners, floor and bathroom cleaners</p></div>
+            <div class="card"><h3>Pooja Needs</h3><p>Agarbatti, diyas, camphor and other puja items, plus festive specials</p></div>
+            <div class="card"><h3>Baby &amp; Kids</h3><p>Baby food, diapers, baby care products, baby gear</p></div>
+            <div class="card"><h3>Books &amp; Stationery</h3><p>School supplies, notebooks and stationery</p></div>
+            <div class="card"><h3>Seasonal &amp; Gifting</h3><p>Festive specials, gift packs, seasonal products</p></div>
+            <div class="card"><h3>Lifestyle</h3><p>Clothing and accessories, footwear, bags, sports and fitness, electronics and accessories</p></div>
+        </div>
+    </section>
+
+    <section id="why">
+        <h2>Why Choose Us</h2>
+        <div class="grid">
+            <div class="card"><h3>Trusted since 2000</h3><p>More than 25 years of serving the neighbourhood</p></div>
+            <div class="card"><h3>Good quality</h3><p>Sourced through our trusted wholesale network</p></div>
+            <div class="card"><h3>Startup brands</h3><p>New FMCG brands through direct distributor tie-ups</p></div>
+            <div class="card"><h3>Free delivery</h3><p>Anywhere in Aggar Nagar A Block</p></div>
+            <div class="card"><h3>On time</h3><p>Your order arrives when we say it will</p></div>
+            <div class="card"><h3>Khata facility</h3><p>One of the few stores in the area that offers it</p></div>
+            <div class="card"><h3>Personal service</h3><p>A small team that knows its customers by name</p></div>
+        </div>
+    </section>
+
+    <section id="locate">
+        <h2>Locate Us Here</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.898200485774!2d75.79137107539107!3d30.889508674508757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a812f53a1b915%3A0x95b1ec2145fa9e90!2sPrince%20Departmental%20Store!5e0!3m2!1sen!2sin!4v1796677951410!5m2!1sen!2sin" title="Map to Prince Departmental Store" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+
+    <footer>
+        <p><b>Prince Departmental Store</b><br>Aggar Nagar, Ludhiana</p>
+        <a class="btn" href="https://wa.me/919915621060" target="_blank">Order on WhatsApp</a>
+    </footer>
+
+    <a class="float" href="https://wa.me/919915621060" target="_blank">WhatsApp</a>
+</body>
+</html>
